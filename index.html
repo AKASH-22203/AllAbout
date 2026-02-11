@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Personal Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>My Personal Tracker</h1>
+      <nav>
+        <ul>
+          <li><a href="#home" onclick="showSection('home')">Home</a></li>
+          <li><a href="#books" onclick="showSection('books')">Books</a></li>
+          <li>
+            <a href="#birthdays" onclick="showSection('birthdays')"
+              >Birthdays</a
+            >
+          </li>
+          <li>
+            <a href="#friends" onclick="showSection('friends')">Friends</a>
+          </li>
+          <li>
+            <a href="#watchlist" onclick="showSection('watchlist')"
+              >Watchlist</a
+            >
+          </li>
+          <li><a href="habit.html">Daily Tracker</a></li>
+          <li>
+            <a href="#" onclick="showSection('company')">Company Portals</a>
+          </li>
+        </ul>
+      </nav>
+      <button id="themeToggle">🌙 Dark Mode</button>
+    </header>
+
+    <main>
+      <!-- Home -->
+      <section id="home" class="content">
+        <h2>Welcome</h2>
+        <p>
+          This app helps track books, birthdays, friends, watchlist items,
+          habits, and more.
+        </p>
+      </section>
+
+      <!-- Books -->
+      <section id="books" class="content hidden">
+        <h2>Books</h2>
+        <button onclick="openModal('books')">Add Book</button>
+        <table id="booksTable">
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Status</th>
+            <th>Rating</th>
+            <th>Thoughts</th>
+            <th>Actions</th>
+          </tr>
+        </table>
+      </section>
+
+      <!-- Birthdays -->
+      <section id="birthdays" class="content hidden">
+        <h2>Birthdays</h2>
+        <button onclick="openModal('birthdays')">Add Birthday</button>
+        <table id="birthdayTable">
+          <tr>
+            <th>Name</th>
+            <th>Month</th>
+            <th>Date</th>
+            <th>Place</th>
+            <th>Relationship</th>
+            <th>Actions</th>
+          </tr>
+        </table>
+      </section>
+
+      <!-- Friends -->
+      <section id="friends" class="content hidden">
+        <h2>Friends</h2>
+        <button onclick="openModal('friends')">Add Friend</button>
+        <table id="friendsTable">
+          <tr>
+            <th>Name</th>
+            <th>Photo</th>
+            <th>Number</th>
+            <th>Birthday</th>
+            <th>School/College</th>
+            <th>About</th>
+            <th>Actions</th>
+          </tr>
+        </table>
+      </section>
+
+      <!-- Watchlist -->
+      <section id="watchlist" class="content hidden">
+        <h2>Watchlist</h2>
+        <button onclick="openModal('watchlist')">Add Item</button>
+        <table id="watchlistTable">
+          <tr>
+            <th>Type</th>
+            <th>Theme</th>
+            <th>Status</th>
+            <th>Progress</th>
+            <th>Actions</th>
+          </tr>
+        </table>
+      </section>
+
+      <!-- Daily Tracker -->
+      <section id="dailyTracker" class="content hidden">
+        <h2>Daily Habits Tracker</h2>
+        <label
+          >Year:
+          <select id="yearSelect"></select
+        ></label>
+        <label
+          >Month:
+          <select id="monthSelect"></select
+        ></label>
+        <button onclick="openHabits()">Open</button>
+        <div id="habitsArea"></div>
+        <button onclick="openModal('habits')">Add Habit</button>
+      </section>
+
+      <!-- Company Portals -->
+      <section id="company" class="content hidden">
+        <h2>Company Portals</h2>
+        <p>Sample placeholder for company-related links.</p>
+      </section>
+    </main>
+
+    <!-- 🔹 Single Global Modal -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3 id="modalTitle">Add Item</h3>
+        <form id="modalForm">
+          <div id="formFields"></div>
+          <button type="submit">Save</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

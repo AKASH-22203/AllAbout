@@ -1,0 +1,239 @@
+/* Theme Variables */
+:root {
+    --bg-color: #f9fafc;
+    --text-color: #333;
+    --header-bg: #2c3e50;
+    --header-text: #fff;
+    --nav-hover: #1abc9c;
+    --table-bg: #fff;
+    --table-header-bg: #2c3e50;
+    --table-header-text: #fff;
+    --button-bg: #1abc9c;
+    --button-hover: #16a085;
+    --modal-bg: #fff;
+}
+
+body.dark-mode {
+    --bg-color: #1e1e1e;
+    --text-color: #e0e0e0;
+    --header-bg: #111;
+    --header-text: #f1f1f1;
+    --nav-hover: #3498db;
+    --table-bg: #2a2a2a;
+    --table-header-bg: #444;
+    --table-header-text: #f1f1f1;
+    --button-bg: #3498db;
+    --button-hover: #2980b9;
+    --modal-bg: #2a2a2a;
+}
+
+/* General Layout */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Header & Navigation */
+header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+}
+
+nav ul li {
+    display: inline-block;
+    margin-right: 25px;
+}
+
+nav ul li a {
+    color: var(--header-text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--nav-hover);
+}
+
+/* Content Sections */
+.content {
+    padding: 25px;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: var(--table-bg);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+th {
+    background: var(--table-header-bg);
+    color: var(--table-header-text);
+    padding: 10px;
+    text-align: left;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover td {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Buttons */
+button {
+    margin: 5px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    background: var(--button-bg);
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: var(--button-hover);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+    background: var(--modal-bg);
+    margin: 8% auto;
+    padding: 25px;
+    width: 420px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close {
+    float: right;
+    font-size: 22px;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.3s;
+}
+
+.close:hover {
+    color: #e74c3c;
+}
+
+/* Form Fields inside Modal */
+#modalForm label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: 500;
+}
+
+#modalForm input,
+#modalForm select,
+#modalForm textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+#modalForm select {
+    cursor: pointer;
+}
+
+#modalForm textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+#modalForm button {
+    width: 100%;
+    background: var(--button-bg);
+}
+
+#modalForm button:hover {
+    background: var(--button-hover);
+}
+
+/* Theme Toggle Button */
+#themeToggle {
+    background: transparent;
+    border: 1px solid var(--header-text);
+    color: var(--header-text);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+#themeToggle:hover {
+    background: var(--header-text);
+    color: var(--header-bg);
+}
